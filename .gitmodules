@@ -1,3 +1,6 @@
 [submodule "lib/nob"]
 	path = lib/nob
 	url = https://github.com/tsoding/nob.h.git
+[submodule "lib/olive"]
+	path = lib/olive
+	url = https://github.com/tsoding/olive.c.git
