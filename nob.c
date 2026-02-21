@@ -10,6 +10,7 @@ int main(int argc, char **argv)
 
   cmd_append(&cmd, "cc");
   cmd_append(&cmd, "-Wall");
+  cmd_append(&cmd, "-Wno-missing-braces");
   cmd_append(&cmd, "-Wextra");
   cmd_append(&cmd, "-ggdb");
 

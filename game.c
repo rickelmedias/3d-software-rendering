@@ -1,18 +1,17 @@
 #include <assert.h>
+
 #define NOB_IMPLEMENTATION
 #define NOB_STRIP_PREFIX
-
 #include "lib/nob/nob.h"
+
+#define OLIVEC_IMPLEMENTATION
+#include "lib/olive/olive.c"
+
 #include "game.h"
 
 #define FPS             60
 #define DISPLAY_WIDTH   800
 #define DISPLAY_HEIGHT  600
-
-typedef struct
-{
-  uint8_t r, g, b, a;
-} Color;
 
 static Color display[DISPLAY_WIDTH * DISPLAY_HEIGHT];
 

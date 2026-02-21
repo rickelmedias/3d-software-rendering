@@ -4,10 +4,15 @@
 #include <stdint.h>
 #include <stddef.h>
 
+typedef struct
+{
+  uint8_t r, g, b, a;
+} Color;
+
 typedef struct {
   size_t fps;
 
-	uint32_t* display;
+	Color* display;
   size_t    display_width;
   size_t    display_height;
   

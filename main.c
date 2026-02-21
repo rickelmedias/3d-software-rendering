@@ -7,10 +7,8 @@
 int main(void) {
   Game game = game_init ();
   printf("game.fps                = %zu \n", game.fps);
-  printf("game.display            = %ls \n", game.display);
   printf("game.display_width      = %zu \n", game.display_width);
   printf("game.display_height     = %zu \n", game.display_height);
-  printf("game.audio              = %hn \n", game.audio);
   printf("game.audio_sample_rate  = %zu \n", game.audio_sample_rate);
   printf("game.audio_channels     = %zu \n", game.audio_channels);
 
