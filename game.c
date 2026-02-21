@@ -25,12 +25,33 @@ Game game_init (void)
 {
   for (size_t i=0; i < ARRAY_LEN(display); i++) {
     display[i] = (Color) {
-      .r = 0xFF,
-      .g = 0x00,
-      .b = 0x00,
-      .a = 0xFF
+      .r = 50,
+      .g = 50,
+      .b = 50,
+      .a = 255
     };
   }
+
+  Olivec_Canvas oc = {
+    .pixels = (uint32_t*) display,
+    .width = DISPLAY_WIDTH,
+    .height = DISPLAY_HEIGHT,
+    .stride = DISPLAY_WIDTH
+  };
+
+  int cx = DISPLAY_WIDTH/2;
+  int cy = DISPLAY_HEIGHT/2;
+
+
+  olivec_triangle3c(
+              oc, 
+              cx, cy - DISPLAY_HEIGHT/4,
+              cx - DISPLAY_WIDTH/4, cy + DISPLAY_HEIGHT/4,
+              cx + DISPLAY_WIDTH/4, cy + DISPLAY_HEIGHT/4,
+              0xFFFF0000,
+              0xFF00FF00,
+              0xFF0000FF
+  );
 
   return (Game) {
     .fps = FPS,
