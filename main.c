@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <X11/Xlib.h>
-
+#define NOB_IMPLEMENTATION
+#define NOB_STRIP_PREFIX
+#include "lib/nob/nob.h"
 #include "game.h"
 
 int main(void) {
@@ -61,11 +63,12 @@ int main(void) {
   XStoreName(display, window, "Rendering 3D");
   XMapWindow(display, window);
 
+  uint64_t delta_time = NANOS_PER_SEC/game.fps;
 
   bool quit = false;
-
-  while (!quit) 
+  while (!quit)
   {
+    uint64_t begin = nob_nanos_since_unspecified_epoch();
     while (XPending (display) > 0) 
     {
       XEvent event = {0};
@@ -102,6 +105,17 @@ int main(void) {
       }
 
     }
+
+    game_update();
+    uint64_t end = nob_nanos_since_unspecified_epoch();
+
+    uint16_t delta = end - begin;
+
+    if (delta < delta_time)
+    {
+      usleep((delta_time - delta)/1000);
+    }
+
     XPutImage(display, window, gc, image, 0, 0, 0, 0, game.display_width, game.display_height);
   }
 

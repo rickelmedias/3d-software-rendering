@@ -19,6 +19,7 @@ int main(int argc, char **argv)
   cmd_append(&cmd, "main.c");
   cmd_append(&cmd, "game.c");
   cmd_append(&cmd, "-lX11");
+  cmd_append(&cmd, "-lm");
 
   if (!cmd_run(&cmd)) return 1;
   
